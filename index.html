@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Olalekan Akinyinka — Data Analyst, Reporting Analyst and Operations Analyst based in Abeokuta, Nigeria. Excel, SQL and Power BI portfolio: HR analytics, sales performance modelling, e-commerce analysis and data cleaning." />
+<link rel="icon" href="data:," />
+<title>Olalekan Akinyinka — Data Analyst Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eef2f5;
+    --ink:#10202f; --ink-2:#43566a; --ink-3:#6b7d8f;
+    --line:#d9e1e8; --line-strong:#c2cfda;
+    --navy:#0a1e33; --navy-2:#0e2a47; --navy-ink:#eaf2f8; --navy-ink-2:#a9c0d4;
+    --teal:#0b7a75; --teal-bright:#12a39c; --teal-soft:#e2f1f0;
+    --amber:#d98a16; --amber-soft:#fbf0dc;
+    --green:#1d9e6c;
+    --shadow:0 1px 2px rgba(10,30,51,.06),0 10px 30px -18px rgba(10,30,51,.25);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b141d; --surface:#12202f; --surface-2:#16283b;
+      --ink:#e8f0f6; --ink-2:#b3c4d4; --ink-3:#8499ac;
+      --line:#22384d; --line-strong:#2e4a63;
+      --teal:#2bbdb4; --teal-bright:#2bbdb4; --teal-soft:#123331;
+      --amber:#e8a33d; --amber-soft:#33270f;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -18px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3,h4{font-family:"Archivo",system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:var(--teal);text-underline-offset:3px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  section{scroll-margin-top:76px}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:14px;min-height:58px}
+  .nav-name{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.02rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .nav-name span{color:var(--teal)}
+  .nav-links{display:flex;gap:2px;margin-left:auto;align-items:center}
+  .nav-links a{
+    color:var(--ink-2);text-decoration:none;font-size:.92rem;font-weight:600;
+    padding:10px 11px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+    font-family:"Public Sans",sans-serif;font-weight:700;font-size:.95rem;
+    padding:12px 20px;min-height:46px;border-radius:11px;border:1px solid transparent;
+    text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-teal:hover{background:var(--teal-bright)}
+  .btn-ghost{background:transparent;color:var(--navy-ink);border-color:rgba(234,242,248,.35)}
+  .btn-ghost:hover{border-color:rgba(234,242,248,.75);background:rgba(234,242,248,.06)}
+  .btn-outline{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+  .btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+  .btn-nav{padding:9px 15px;min-height:40px;font-size:.9rem;margin-left:6px}
+  .nav-links a.btn-teal{color:#fff}
+  .nav-links a.btn-teal:hover{background:var(--teal-bright);color:#fff}
+  .btn svg{flex:none}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--navy);color:var(--navy-ink);position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(140,190,220,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,190,220,.055) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 90% 90% at 75% 10%,#000 30%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 90% at 75% 10%,#000 30%,transparent 78%);
+  }
+  .hero-in{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:48px;padding:64px 22px 60px;align-items:center}
+  .avail{
+    display:inline-flex;align-items:center;gap:9px;font-size:.86rem;font-weight:700;
+    color:#bfe9d6;background:rgba(29,158,108,.16);border:1px solid rgba(29,158,108,.45);
+    padding:7px 14px;border-radius:999px;
+  }
+  .avail .dot{width:9px;height:9px;border-radius:50%;background:#2fd08c;flex:none}
+  .hero h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;margin:20px 0 10px;color:#fff}
+  .roles{font-family:"Archivo",sans-serif;font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:600;color:#7fd1c9}
+  .roles .sep{color:rgba(234,242,248,.35);margin:0 .35em}
+  .hero-lede{margin-top:18px;font-size:1.08rem;color:var(--navy-ink-2);max-width:34em}
+  .hero-lede strong{color:var(--navy-ink)}
+  .hero-meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.94rem;color:var(--navy-ink-2)}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .hero-stats{display:grid;gap:14px}
+  .hstat{
+    background:rgba(234,242,248,.045);border:1px solid rgba(160,195,220,.22);
+    border-radius:var(--radius);padding:20px 22px;
+  }
+  .hstat .num{font-family:"IBM Plex Mono",monospace;font-size:2rem;font-weight:600;color:#fff;line-height:1.05}
+  .hstat .num em{font-style:normal;color:#7fd1c9}
+  .hstat .lab{margin-top:5px;font-size:.92rem;color:var(--navy-ink-2)}
+  .hstat .src{margin-top:9px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(169,192,212,.75)}
+
+  /* ---------- sections ---------- */
+  .section{padding:64px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px;flex-wrap:wrap}
+  .sec-head .no{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;color:var(--teal)}
+  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800}
+  .sec-sub{color:var(--ink-2);max-width:46em;margin-bottom:30px}
+
+  /* about + skills */
+  .about-grid{display:grid;grid-template-columns:1.05fr 1.6fr;gap:26px;align-items:start}
+  .about-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .about-card p+p{margin-top:13px}
+  .about-card{color:var(--ink-2)}
+  .about-card strong{color:var(--ink)}
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .skill{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .skill .tool{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.18rem;display:flex;align-items:center;gap:10px}
+  .skill .glyph{
+    width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;
+    background:var(--teal-soft);color:var(--teal);
+  }
+  .skill ul{margin:14px 0 0;padding:0;list-style:none}
+  .skill li{padding:5px 0 5px 20px;position:relative;color:var(--ink-2);font-size:.95rem}
+  .skill li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:2px;background:var(--teal-bright)}
+  .supporting{grid-column:1/-1;color:var(--ink-3);font-size:.92rem;padding:2px 4px 0}
+  .supporting strong{color:var(--ink-2)}
+
+  /* projects */
+  .project{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:34px;box-shadow:var(--shadow);margin-bottom:30px;
+  }
+  .p-head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+  .p-no{font-family:"IBM Plex Mono",monospace;font-size:.95rem;font-weight:600;color:var(--teal);
+    border:1px solid var(--line-strong);border-radius:10px;padding:7px 11px;line-height:1;margin-top:4px}
+  .p-title{flex:1;min-width:240px}
+  .p-title h3{font-size:clamp(1.35rem,3vw,1.75rem);font-weight:800}
+  .p-title .p-sub{color:var(--ink-2);margin-top:5px;font-size:.99rem;max-width:44em}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;letter-spacing:.04em;
+    padding:5px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+  .tag.training{background:var(--amber-soft);color:var(--amber);border-color:transparent}
+  .tag.tool{background:var(--teal-soft);color:var(--teal);border-color:transparent}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 6px}
+  .kpis.six{grid-template-columns:repeat(6,1fr)}
+  .kpi{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:16px 16px 13px}
+  .kpi .v{font-family:"IBM Plex Mono",monospace;font-size:1.55rem;font-weight:600;line-height:1.1}
+  .kpi .v em{font-style:normal;color:var(--teal)}
+  .kpi .k{font-size:.82rem;color:var(--ink-3);margin-top:3px;line-height:1.35}
+
+  .shot{margin:24px 0 6px}
+  .shot button{
+    display:block;width:100%;padding:0;border:1px solid var(--line-strong);border-radius:14px;
+    overflow:hidden;cursor:zoom-in;background:#3d0a0a;line-height:0;
+  }
+  .shot img{width:100%;height:auto;display:block}
+  .shot figcaption{margin-top:10px;font-size:.88rem;color:var(--ink-3);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .shot figcaption .zoom{color:var(--teal);font-weight:600}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin-top:26px}
+  .cols.two{grid-template-columns:1fr 1fr}
+  .col h4{font-size:.82rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin-bottom:11px}
+  .col ul{margin:0;padding:0;list-style:none}
+  .col li{padding:4px 0 4px 19px;position:relative;color:var(--ink-2);font-size:.96rem}
+  .col li::before{content:"";position:absolute;left:1px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--line-strong)}
+  .col li strong{color:var(--ink)}
+  .col p{color:var(--ink-2);font-size:.96rem}
+  .col p strong{color:var(--ink)}
+  .insight{
+    margin-top:26px;background:var(--teal-soft);border-radius:14px;padding:20px 22px;
+    display:flex;gap:16px;align-items:flex-start;
+  }
+  .insight svg{flex:none;margin-top:3px;color:var(--teal)}
+  .insight p{color:var(--ink-2);font-size:.99rem}
+  .insight strong{color:var(--ink)}
+
+  /* charts */
+  .charts{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;margin-top:26px}
+  .chart-card{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .chart-card h4{font-size:1rem;font-weight:700}
+  .chart-card .note{font-size:.86rem;color:var(--ink-3);margin-top:3px}
+  .chart-svg{width:100%;height:auto;display:block;margin-top:14px}
+  .hbars{margin-top:18px;display:grid;gap:15px}
+  .hbar .row{display:flex;justify-content:space-between;gap:14px;font-size:.9rem;margin-bottom:5px}
+  .hbar .name{color:var(--ink-2);font-weight:600}
+  .hbar .val{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+  .hbar .track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+  .hbar .fill{height:100%;width:var(--w);background:linear-gradient(90deg,var(--teal),var(--teal-bright));border-radius:7px;
+    transform-origin:left;animation:grow 1.1s cubic-bezier(.22,.8,.3,1) both}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  details.data-table{margin-top:20px}
+  details.data-table summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--teal);padding:8px 0;min-height:38px}
+  .tbl-scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;margin-top:6px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+  th{font-family:"Archivo",sans-serif;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace}
+
+  /* question / exercise grids */
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .qitem{display:flex;gap:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:17px 19px}
+  .qitem .qn{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:.9rem;padding-top:2px;flex:none}
+  .qitem p{color:var(--ink-2);font-size:.95rem}
+  .qitem strong{color:var(--ink)}
+  .method{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+  .method .m-lab{font-weight:700;font-size:.9rem;margin-right:4px}
+  .chip{font-size:.88rem;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2);background:var(--surface)}
+  .code{
+    margin-top:22px;background:var(--navy);color:#cfe3f2;border-radius:14px;padding:20px 22px;
+    font-family:"IBM Plex Mono",monospace;font-size:.88rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:break-word;
+  }
+  .code .kw{color:#7fd1c9;font-weight:600}
+  .code .cm{color:#7d97ad}
+  .code-cap{font-size:.85rem;color:var(--ink-3);margin-top:9px}
+
+  /* experience */
+  .xp{display:grid;gap:0}
+  .xp-item{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+  .xp-item:last-child{border-bottom:1px solid var(--line)}
+  .xp-when{font-family:"IBM Plex Mono",monospace;font-size:.86rem;color:var(--ink-3);padding-top:4px;line-height:1.5}
+  .xp-item h3{font-size:1.18rem;font-weight:700}
+  .xp-org{color:var(--teal);font-weight:700;font-size:.96rem;margin-top:2px}
+  .xp-item ul{margin:11px 0 0;padding:0;list-style:none}
+  .xp-item li{padding:3px 0 3px 19px;position:relative;color:var(--ink-2);font-size:.97rem}
+  .xp-item li::before{content:"";position:absolute;left:1px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--teal-bright)}
+
+  .cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .cred{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;gap:18px}
+  .cred .glyph{width:48px;height:48px;border-radius:13px;flex:none;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal)}
+  .cred h3{font-size:1.13rem;font-weight:700}
+  .cred .org{color:var(--ink-2);margin-top:4px;font-size:.96rem}
+  .cred .yr{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--teal);font-weight:600;margin-top:8px}
+
+  /* contact */
+  .contact{background:var(--navy);color:var(--navy-ink);margin-top:72px}
+  .contact-in{padding:62px 22px 54px;display:grid;grid-template-columns:1.2fr .9fr;gap:44px;align-items:start}
+  .contact h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;color:#fff}
+  .contact .lede{color:var(--navy-ink-2);margin-top:14px;max-width:32em;font-size:1.04rem}
+  .contact-rows{display:grid;gap:12px}
+  .crow{
+    display:flex;align-items:center;gap:15px;background:rgba(234,242,248,.045);
+    border:1px solid rgba(160,195,220,.22);border-radius:14px;padding:16px 19px;min-height:64px;
+  }
+  .crow svg{color:#7fd1c9;flex:none}
+  .crow .k{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-ink-2);font-weight:700}
+  .crow .v{font-weight:700;color:#fff;font-size:1.02rem;word-break:break-all}
+  .crow a.v{text-decoration:none}
+  .crow a.v:hover{text-decoration:underline}
+  .copy-btn{
+    margin-left:auto;flex:none;background:transparent;border:1px solid rgba(234,242,248,.35);color:var(--navy-ink);
+    font-family:"Public Sans",sans-serif;font-weight:700;font-size:.85rem;padding:9px 14px;min-height:40px;
+    border-radius:9px;cursor:pointer;
+  }
+  .copy-btn:hover{border-color:rgba(234,242,248,.75)}
+  footer{background:var(--navy);color:rgba(169,192,212,.8);border-top:1px solid rgba(160,195,220,.16)}
+  .foot-in{padding:20px 22px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.88rem}
+
+  /* lightbox */
+  dialog.lightbox{border:none;padding:0;background:transparent;max-width:min(1240px,96vw)}
+  dialog.lightbox::backdrop{background:rgba(4,12,20,.86)}
+  dialog.lightbox img{width:100%;height:auto;display:block;border-radius:12px}
+  .lb-close{
+    position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:none;
+    background:rgba(10,30,51,.85);color:#fff;font-size:1.25rem;cursor:pointer;line-height:1;
+  }
+  .lb-wrap{position:relative}
+
+  @media (prefers-reduced-motion: reduce){.hbar .fill{animation:none}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:920px){
+    .hero-in{grid-template-columns:1fr;gap:36px;padding:48px 22px 48px}
+    .hero-stats{grid-template-columns:repeat(3,1fr)}
+    .about-grid{grid-template-columns:1fr}
+    .cols{grid-template-columns:1fr}
+    .charts{grid-template-columns:1fr}
+    .contact-in{grid-template-columns:1fr}
+    .kpis.six{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}
+    .nav-links a:not(.btn){display:none}
+    .hero-stats{grid-template-columns:1fr}
+    .skills{grid-template-columns:1fr}
+    .project{padding:24px 20px;border-radius:16px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .kpis.six{grid-template-columns:repeat(2,1fr)}
+    .qgrid{grid-template-columns:1fr}
+    .cols.two{grid-template-columns:1fr}
+    .cred-grid{grid-template-columns:1fr}
+    .xp-item{grid-template-columns:1fr;gap:6px}
+    .section{padding-top:48px}
+    .hero-cta .btn{flex:1 1 auto}
+    .crow{flex-wrap:wrap}
+    .code{font-size:.79rem;padding:16px}
+    th,td{padding:8px 7px}
+    table{font-size:.85rem}
+  }
+
+  /* ---------- print / PDF ---------- */
+  @media print{
+    :root{--bg:#fff;--surface:#fff;--surface-2:#f2f5f7;--ink:#10202f;--ink-2:#33475c;--ink-3:#5a6e80;
+      --line:#cfdae2;--line-strong:#b4c4d0;--teal:#0b6e69;--teal-soft:#e6f2f1;--shadow:none}
+    body{background:#fff;font-size:11.5pt;padding-bottom:0}
+    .nav,.hero-cta,.copy-btn,.shot figcaption .zoom,dialog{display:none!important}
+    .hero{background:#fff;color:var(--ink);border-bottom:2.5px solid var(--navy)}
+    .hero::before{display:none}
+    .hero h1{color:var(--navy)}
+    .roles{color:var(--teal)}
+    .hero-lede,.hero-meta{color:var(--ink-2)}
+    .hero-lede strong{color:var(--ink)}
+    .avail{color:#0d6e47;background:#e4f4ec;border-color:#9fd4ba}
+    .hstat{background:var(--surface-2);border-color:var(--line)}
+    .hstat .num{color:var(--navy)} .hstat .num em{color:var(--teal)}
+    .hstat .lab,.hstat .src{color:var(--ink-3)}
+    .hero-in{padding:8px 0 26px}
+    .wrap{max-width:none;padding:0}
+    .section{padding-top:30px}
+    .project,.skill,.about-card,.cred{break-inside:avoid;box-shadow:none}
+    .project{break-inside:auto}
+    .hbar .fill{animation:none;transform:none!important}
+    .contact{background:#fff;color:var(--ink);margin-top:36px;border-top:2.5px solid var(--navy)}
+    .contact h2{color:var(--navy)} .contact .lede{color:var(--ink-2)}
+    .crow{background:var(--surface-2);border-color:var(--line)}
+    .crow .v{color:var(--ink)} .crow .k{color:var(--ink-3)} .crow svg{color:var(--teal)}
+    footer{background:#fff;color:var(--ink-3);border-top:1px solid var(--line)}
+    .code{background:#10202f}
+    a{color:var(--teal);text-decoration:none}
+    @page{margin:14mm 13mm}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Portfolio sections">
+  <div class="wrap nav-in">
+    <a class="nav-name" href="#top">Olalekan Akinyinka<span>.</span></a>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-teal btn-nav" href="Olalekan-Akinyinka-Data-Analyst-Portfolio.pdf" download>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+        PDF
+      </a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="avail"><span class="dot" aria-hidden="true"></span>Available immediately · Remote</span>
+      <h1>Olalekan Akinyinka</h1>
+      <p class="roles">Data Analyst<span class="sep">|</span>Reporting Analyst<span class="sep">|</span>Operations Analyst</p>
+      <p class="hero-lede">I turn operational, sales and people data into <strong>clear dashboards and decision-ready reports</strong> — cleaning messy records, modelling them properly, and presenting the findings so a manager can act on them. Core tools: <strong>Excel, SQL and Power&nbsp;BI</strong>.</p>
+      <div class="hero-meta">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Abeokuta, Ogun State, Nigeria</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>EU / US hours overlap</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:akinolami005@gmail.com" style="color:inherit">akinolami005@gmail.com</a></span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-teal" href="#projects">View projects</a>
+        <a class="btn btn-ghost" href="Olalekan-Akinyinka-Data-Analyst-Portfolio.pdf" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+          Download PDF portfolio
+        </a>
+      </div>
+    </div>
+    <div class="hero-stats" aria-label="Portfolio highlights">
+      <div class="hstat">
+        <div class="num">1,470 <em>employees</em></div>
+        <p class="lab">HR attrition analysed in Power BI — 237 leavers, a 16.1% attrition rate, broken down by age, pay, tenure, education and role.</p>
+        <p class="src">Project 01 · HR Analytics Dashboard</p>
+      </div>
+      <div class="hstat">
+        <div class="num">$24.91m <em>revenue</em></div>
+        <p class="lab">AdventureWorks sales modelled across 25,164 orders and 84,174 units (Jan 2015 – Jun 2017), with returns tracked.</p>
+        <p class="src">Project 02 · Sales Performance Model</p>
+      </div>
+      <div class="hstat">
+        <div class="num">Excel · SQL · <em>Power BI</em></div>
+        <p class="lab">PivotTables and forecasting, relational queries with joins and ranking, and interactive dashboards with slicers.</p>
+        <p class="src">Certified · Career Connect Academy, 2025</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ ABOUT / SKILLS ============ -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">01</span><h2>About &amp; skills</h2></div>
+      <p class="sec-sub">Operations and reporting experience first, formal data training on top — I have kept the records, built the reports, and now model the data behind them.</p>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <p>I am a data analyst based in <strong>Abeokuta, Nigeria</strong>, working remotely with EU and US hours overlap. My background is in <strong>operations and reporting</strong>: delivery-performance reporting and service-trend analysis at a logistics company, field and survey data at a university zoo, and daily sales-performance reports in retail.</p>
+          <p>In 2025 I completed a <strong>Data Analytics Certification at Career Connect Academy</strong>, building dashboards and analyses in Excel, SQL and Power BI. The five projects below are that work, labelled honestly — training and capstone projects are marked as such, and every number shown comes from the project data itself.</p>
+          <p>I am <strong>available to start immediately</strong>, full-time or contract, and can receive international payments.</p>
+        </div>
+        <div>
+          <div class="skills">
+            <div class="skill reveal">
+              <div class="tool"><span class="glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></span>Excel</div>
+              <ul>
+                <li>PivotTables &amp; PivotCharts</li>
+                <li>VLOOKUP / XLOOKUP</li>
+                <li>Data cleaning &amp; validation</li>
+                <li>Charts, trends &amp; forecasting</li>
+                <li>KPI &amp; performance reporting</li>
+              </ul>
+            </div>
+            <div class="skill reveal">
+              <div class="tool"><span class="glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>SQL</div>
+              <ul>
+                <li>Aggregation &amp; grouping</li>
+                <li>Filtering &amp; sorting</li>
+                <li>Joins across tables</li>
+                <li>Ranking &amp; top-N analysis</li>
+                <li>Exploratory data analysis</li>
+              </ul>
+            </div>
+            <div class="skill reveal">
+              <div class="tool"><span class="glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Power BI</div>
+              <ul>
+                <li>Interactive dashboards</li>
+                <li>Data modelling &amp; relationships</li>
+                <li>KPI cards &amp; slicers</li>
+                <li>Drill-down breakdowns</li>
+                <li>Sales &amp; HR reporting</li>
+              </ul>
+            </div>
+            <p class="supporting">Supporting tools: <strong>Microsoft PowerPoint</strong> and <strong>Word</strong> for presenting findings and written reports.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">02</span><h2>Projects</h2></div>
+      <p class="sec-sub">Five case studies from my data analytics training and capstone work. Each states the question, the method, and what the data showed — training projects are labelled, and no results are invented.</p>
+
+      <!-- Project 1 -->
+      <article class="project reveal">
+        <div class="p-head">
+          <span class="p-no">01</span>
+          <div class="p-title">
+            <h3>HR Analytics Dashboard</h3>
+            <p class="p-sub">Who is leaving, and where should retention effort go? An interactive Power BI dashboard analysing employee attrition across 1,470 staff, with department slicers for HR, R&amp;D and Sales.</p>
+            <div class="tags"><span class="tag tool">Power BI</span><span class="tag training">Training project</span><span class="tag">People analytics</span></div>
+          </div>
+        </div>
+
+        <div class="kpis six">
+          <div class="kpi"><div class="v">1,470</div><div class="k">Employees analysed</div></div>
+          <div class="kpi"><div class="v">237</div><div class="k">Attrition (leavers)</div></div>
+          <div class="kpi"><div class="v"><em>16.1%</em></div><div class="k">Attrition rate</div></div>
+          <div class="kpi"><div class="v">37</div><div class="k">Average age</div></div>
+          <div class="kpi"><div class="v">6.5K</div><div class="k">Average salary</div></div>
+          <div class="kpi"><div class="v">7.0</div><div class="k">Avg. years at company</div></div>
+        </div>
+
+        <figure class="shot">
+          <button type="button" id="hr-open" aria-label="Enlarge the HR Analytics Dashboard image">
+            <img src="hr-dashboard.png" alt="HR Analytics Dashboard built in Power BI: 1,470 employees, 237 attrition, 16.1% attrition rate, with charts for attrition by age, years at company, salary slab, education field and job role" width="1319" height="756" loading="lazy">
+          </button>
+          <figcaption><span>The dashboard as built — KPI cards, department slicers, and five attrition breakdowns.</span><span class="zoom">Click to enlarge</span></figcaption>
+        </figure>
+
+        <div class="cols">
+          <div class="col">
+            <h4>What I built</h4>
+            <ul>
+              <li>KPI cards for headcount, attrition, attrition rate, average age, salary and tenure</li>
+              <li>Attrition split by gender — <strong>150 male / 87 female</strong> leavers</li>
+              <li>Breakdowns by age band, years at company, salary slab, education field and job role</li>
+              <li>Department slicers (Human Resources, Research &amp; Development, Sales) so each view filters live</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>What the data showed</h4>
+            <ul>
+              <li>Leavers concentrate at <strong>age 26–35 (116 of 237)</strong> — nearly half of all attrition</li>
+              <li><strong>163 leavers earned up to 5k</strong>, the lowest salary slab — over two-thirds of the total</li>
+              <li>Attrition <strong>peaks in the first year</strong> at the company (59), then falls away</li>
+              <li>Highest-attrition roles: <strong>Laboratory Technician (62)</strong>, Sales Executive (57), Research Scientist (47), Sales Representative (33)</li>
+              <li>By education field: Life Sciences 38%, Medical 27%</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>Skills demonstrated</h4>
+            <ul>
+              <li>Dashboard design for a non-technical audience</li>
+              <li>KPI definition and consistent measure logic</li>
+              <li>Segmentation to find where a problem concentrates</li>
+              <li>Turning charts into a retention recommendation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="insight">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg>
+          <p><strong>Insight:</strong> attrition is not evenly spread — it concentrates in younger (26–35), lower-paid (up to 5k) and early-tenure (first-year) staff. That is where onboarding support, pay review and retention effort would have the most effect.</p>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project reveal">
+        <div class="p-head">
+          <span class="p-no">02</span>
+          <div class="p-title">
+            <h3>AdventureWorks Sales Performance</h3>
+            <p class="p-sub">A Power BI sales model joining 56,046 sales rows to products, customers, calendar, territories, categories and returns — built to answer how revenue is growing, which products drive it, and how much comes back.</p>
+            <div class="tags"><span class="tag tool">Power BI</span><span class="tag training">Training project</span><span class="tag">Data modelling</span><span class="tag">Jan 2015 – Jun 2017</span></div>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><div class="v">25,164</div><div class="k">Orders</div></div>
+          <div class="kpi"><div class="v">84,174</div><div class="k">Units sold</div></div>
+          <div class="kpi"><div class="v"><em>$24.91m</em></div><div class="k">Total revenue (qty × price)</div></div>
+          <div class="kpi"><div class="v">2.2%</div><div class="k">Return rate — 1,828 units returned</div></div>
+        </div>
+
+        <div class="charts">
+          <div class="chart-card">
+            <h4>Revenue by year</h4>
+            <p class="note">2017 covers January–June only — yet nearly matched the whole of 2016.</p>
+            <svg class="chart-svg" viewBox="0 0 460 290" role="img" aria-label="Bar chart of revenue by year: 2015, 6.40 million dollars; 2016, 9.32 million dollars; 2017 January to June, 9.19 million dollars">
+              <line x1="46" y1="240" x2="440" y2="240" stroke="var(--line-strong)" stroke-width="1.5"/>
+              <g stroke="var(--line)" stroke-width="1">
+                <line x1="46" y1="180" x2="440" y2="180"/><line x1="46" y1="120" x2="440" y2="120"/><line x1="46" y1="60" x2="440" y2="60"/>
+              </g>
+              <g font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--ink-3)" text-anchor="end">
+                <text x="38" y="244">$0</text><text x="38" y="184">$3m</text><text x="38" y="124">$6m</text><text x="38" y="64">$9m</text>
+              </g>
+              <rect x="86" y="112" width="76" height="128" rx="7" fill="var(--line-strong)"/>
+              <rect x="202" y="54" width="76" height="186" rx="7" fill="var(--teal)"/>
+              <rect x="318" y="56" width="76" height="184" rx="7" fill="var(--amber)"/>
+              <g font-family="IBM Plex Mono,monospace" font-size="16" font-weight="600" fill="var(--ink)" text-anchor="middle">
+                <text x="124" y="98">$6.40m</text><text x="240" y="40">$9.32m</text><text x="356" y="42">$9.19m</text>
+              </g>
+              <g font-family="Public Sans,sans-serif" font-size="14" font-weight="600" fill="var(--ink-2)" text-anchor="middle">
+                <text x="124" y="264">2015</text><text x="240" y="264">2016</text><text x="356" y="264">2017 (Jan–Jun)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="chart-card">
+            <h4>Top 5 products by revenue</h4>
+            <p class="note">Every one is a Mountain-200 variant — together $6.04m, about 24% of all revenue.</p>
+            <div class="hbars" role="img" aria-label="Horizontal bar chart of top five products by revenue, all Mountain-200 variants, from 1.24 million down to 1.17 million dollars">
+              <div class="hbar"><div class="row"><span class="name">Mountain-200 Black, 46</span><span class="val">$1.24m</span></div><div class="track"><div class="fill" style="--w:100%"></div></div></div>
+              <div class="hbar"><div class="row"><span class="name">Mountain-200 Black, 42</span><span class="val">$1.23m</span></div><div class="track"><div class="fill" style="--w:99.3%"></div></div></div>
+              <div class="hbar"><div class="row"><span class="name">Mountain-200 Silver, 38</span><span class="val">$1.21m</span></div><div class="track"><div class="fill" style="--w:97.8%"></div></div></div>
+              <div class="hbar"><div class="row"><span class="name">Mountain-200 Silver, 46</span><span class="val">$1.18m</span></div><div class="track"><div class="fill" style="--w:95.3%"></div></div></div>
+              <div class="hbar"><div class="row"><span class="name">Mountain-200 Black, 38</span><span class="val">$1.17m</span></div><div class="track"><div class="fill" style="--w:93.9%"></div></div></div>
+            </div>
+            <details class="data-table">
+              <summary>Exact figures</summary>
+              <div class="tbl-scroll">
+              <table>
+                <thead><tr><th>Product</th><th class="num">Units</th><th class="num">Revenue</th></tr></thead>
+                <tbody>
+                  <tr><td>Mountain-200 Black, 46</td><td class="num">606</td><td class="num">$1,241,754</td></tr>
+                  <tr><td>Mountain-200 Black, 42</td><td class="num">602</td><td class="num">$1,233,557</td></tr>
+                  <tr><td>Mountain-200 Silver, 38</td><td class="num">586</td><td class="num">$1,213,852</td></tr>
+                  <tr><td>Mountain-200 Silver, 46</td><td class="num">571</td><td class="num">$1,182,781</td></tr>
+                  <tr><td>Mountain-200 Black, 38</td><td class="num">569</td><td class="num">$1,165,937</td></tr>
+                </tbody>
+              </table>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="cols two">
+          <div class="col">
+            <h4>How the model was built</h4>
+            <ul>
+              <li>Sales fact table (56,046 rows) related to <strong>products, customers, calendar, territories</strong> and <strong>categories / subcategories</strong></li>
+              <li>Returns table (1,809 records) modelled alongside sales so return rate sits next to revenue</li>
+              <li>Revenue calculated as <strong>order quantity × product price</strong>, consistently across all three years</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>What the data showed</h4>
+            <ul>
+              <li>Revenue grew from <strong>$6.40m (2015)</strong> to <strong>$9.32m (2016)</strong></li>
+              <li><strong>Jan–Jun 2017 alone reached $9.19m</strong> — half a year nearly matching the full prior year</li>
+              <li>The <strong>Mountain-200 line dominates</strong>: its variants fill the entire top five</li>
+              <li>Returns stayed low at <strong>~2.2% of units sold</strong> (1,828 of 84,174)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="insight">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg>
+          <p><strong>Insight:</strong> growth is real but concentrated — one product line carries roughly a quarter of revenue. Protecting Mountain-200 availability (and watching whether 2017's pace held) matters more than chasing the long tail.</p>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project reveal">
+        <div class="p-head">
+          <span class="p-no">03</span>
+          <div class="p-title">
+            <h3>E-Commerce Sales Analysis</h3>
+            <p class="p-sub">An Excel capstone answering commercial questions from e-commerce order data — where profit comes from, which shipping and discount choices help or hurt, and what to change.</p>
+            <div class="tags"><span class="tag tool">Excel</span><span class="tag training">Capstone project</span><span class="tag">PivotTables</span><span class="tag">Forecasting</span></div>
+          </div>
+        </div>
+
+        <div class="qgrid">
+          <div class="qitem"><span class="qn">Q1</span><p><strong>Sales &amp; profit trend</strong> — how are they moving over time, and what does the forecast say next?</p></div>
+          <div class="qitem"><span class="qn">Q2</span><p><strong>Ship mode</strong> — how do shipment time, sales and customer satisfaction compare by shipping method?</p></div>
+          <div class="qitem"><span class="qn">Q3</span><p><strong>Segment × category</strong> — how do consumer, corporate and office segments perform across product categories?</p></div>
+          <div class="qitem"><span class="qn">Q4</span><p><strong>Discounting</strong> — which discount category should the business favour, based on the results?</p></div>
+          <div class="qitem"><span class="qn">Q5</span><p><strong>Regional volume</strong> — which region drives the highest order volume?</p></div>
+          <div class="qitem"><span class="qn">Q6</span><p><strong>Year-on-year growth</strong> — profit, sales, orders and margin, each tracked against the prior year.</p></div>
+        </div>
+
+        <div class="cols two">
+          <div class="col">
+            <h4>Method</h4>
+            <ul>
+              <li>PivotTables to slice sales and profit by segment, category, region and ship mode</li>
+              <li>Charts for trend, comparison and year-on-year movement</li>
+              <li>Forecasting on the sales/profit trend</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>Deliverable</h4>
+            <p>Findings written up as <strong>profit-improvement recommendations by category and sub-category</strong> — each recommendation tied to the pivot or chart that supports it, rather than opinion.</p>
+          </div>
+        </div>
+
+        <div class="method"><span class="m-lab">Tools &amp; techniques</span>
+          <span class="chip">PivotTables</span><span class="chip">PivotCharts</span><span class="chip">Trend forecasting</span><span class="chip">YoY analysis</span><span class="chip">Segmentation</span>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="project reveal">
+        <div class="p-head">
+          <span class="p-no">04</span>
+          <div class="p-title">
+            <h3>Customer Behavior Analysis — SQL</h3>
+            <p class="p-sub">Restaurant menu and order data explored entirely in SQL: what sells, what customers spend, and which orders are worth studying — answered with queries, not spreadsheets.</p>
+            <div class="tags"><span class="tag tool">SQL</span><span class="tag training">Training project</span><span class="tag">Joins</span><span class="tag">Aggregation</span></div>
+          </div>
+        </div>
+
+        <div class="cols">
+          <div class="col">
+            <h4>Exploring the menu</h4>
+            <ul>
+              <li>Count of menu items; least and most expensive dishes</li>
+              <li>Italian dishes and their price range</li>
+              <li>Item counts and <strong>average price by category</strong></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>Exploring the orders</h4>
+            <ul>
+              <li>Date range covered; total orders and items</li>
+              <li>Largest orders by item count</li>
+              <li>Orders with <strong>more than 12 items</strong></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>Joining the tables</h4>
+            <ul>
+              <li>Least and most ordered items, with their categories</li>
+              <li><strong>Top-5 orders by spend</strong></li>
+              <li>What the highest-spend order actually contained</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code" aria-label="Illustrative SQL query pattern"><span class="cm">-- Illustrative pattern: rank items by how often they are ordered</span>
+<span class="kw">SELECT</span>    m.item_name, m.category,
+          <span class="kw">COUNT</span>(o.order_details_id) <span class="kw">AS</span> times_ordered
+<span class="kw">FROM</span>      order_details o
+<span class="kw">JOIN</span>      menu_items m
+  <span class="kw">ON</span>      o.item_id = m.menu_item_id
+<span class="kw">GROUP BY</span>  m.item_name, m.category
+<span class="kw">ORDER BY</span>  times_ordered <span class="kw">DESC</span>;</div>
+        <p class="code-cap">Query pattern shown for illustration — the project itself works through the menu, order and joined-table questions listed above.</p>
+
+        <div class="method"><span class="m-lab">Skills proven</span>
+          <span class="chip">Aggregation</span><span class="chip">Filtering</span><span class="chip">Inner joins</span><span class="chip">Grouping</span><span class="chip">Ranking &amp; top-N</span>
+        </div>
+      </article>
+
+      <!-- Project 5 -->
+      <article class="project reveal">
+        <div class="p-head">
+          <span class="p-no">05</span>
+          <div class="p-title">
+            <h3>Excel Data Cleaning &amp; Validation</h3>
+            <p class="p-sub">Before any dashboard, the data has to be trustworthy. A set of cleaning exercises on deliberately messy business data — the unglamorous work that makes every other project possible.</p>
+            <div class="tags"><span class="tag tool">Excel</span><span class="tag training">Training exercises</span><span class="tag">Data quality</span></div>
+          </div>
+        </div>
+
+        <div class="qgrid">
+          <div class="qitem"><span class="qn">01</span><p><strong>Badly-structured sales data</strong> — reshaping a sales extract laid out for reading into tidy rows that can actually be analysed.</p></div>
+          <div class="qitem"><span class="qn">02</span><p><strong>Jumbled customer details</strong> — separating and standardising customer fields that arrived merged and inconsistent.</p></div>
+          <div class="qitem"><span class="qn">03</span><p><strong>Merged invoices</strong> — splitting invoices where categories and amounts had been combined into single cells.</p></div>
+          <div class="qitem"><span class="qn">04</span><p><strong>Inventory text data</strong> — cleaning company inventory records held as unstructured text into consistent, usable fields.</p></div>
+        </div>
+
+        <div class="method"><span class="m-lab">Capability</span>
+          <span class="chip">Text functions</span><span class="chip">Splitting &amp; standardising fields</span><span class="chip">Removing duplicates</span><span class="chip">Validation checks</span><span class="chip">Analysis-ready tables</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">03</span><h2>Experience</h2></div>
+      <p class="sec-sub">Reporting and records work in logistics, research and retail — the operational grounding behind the analysis.</p>
+      <div class="xp">
+        <div class="xp-item reveal">
+          <div class="xp-when">Jan 2024 –<br>Dec 2025</div>
+          <div>
+            <h3>Operations &amp; Data Support (NYSC)</h3>
+            <p class="xp-org">Blessed Global Logistics · Ibadan</p>
+            <ul>
+              <li>Maintained customer and operational records</li>
+              <li>Produced delivery-performance reporting for operations</li>
+              <li>Analysed service trends to flag where performance was slipping</li>
+            </ul>
+          </div>
+        </div>
+        <div class="xp-item reveal">
+          <div class="xp-when">2021 – 2022</div>
+          <div>
+            <h3>Research &amp; Data Support (Industrial Training)</h3>
+            <p class="xp-org">FUNAAB Zoo · Abeokuta</p>
+            <ul>
+              <li>Collected and organised field and survey data</li>
+              <li>Supported GPS/GIS survey work</li>
+              <li>Compiled findings into written reports</li>
+            </ul>
+          </div>
+        </div>
+        <div class="xp-item reveal">
+          <div class="xp-when">2015 – 2017</div>
+          <div>
+            <h3>Sales Representative</h3>
+            <p class="xp-org">Gas Affairs</p>
+            <ul>
+              <li>Prepared daily sales-performance reports</li>
+              <li>Kept sales and inventory records accurate and up to date</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREDENTIALS ============ -->
+  <section class="section" id="credentials">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">04</span><h2>Certification &amp; education</h2></div>
+      <div class="cred-grid" style="margin-top:26px">
+        <div class="cred reveal">
+          <span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/></svg></span>
+          <div>
+            <h3>Data Analytics Certification</h3>
+            <p class="org">Career Connect Academy — Excel, SQL and Power BI, with capstone project work</p>
+            <p class="yr">2025</p>
+          </div>
+        </div>
+        <div class="cred reveal">
+          <span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9l10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg></span>
+          <div>
+            <h3>B.Sc. Forestry &amp; Wildlife Management</h3>
+            <p class="org">Federal University of Agriculture, Abeokuta (FUNAAB)</p>
+            <p class="yr">2017 – 2023</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-in">
+      <div>
+        <h2>Let's talk about your data.</h2>
+        <p class="lede">I am looking for a remote Data Analyst, Reporting Analyst or Operations Analyst role — full-time or contract — and I can start immediately, with EU and US hours overlap. International payments are no problem.</p>
+        <div class="hero-cta">
+          <a class="btn btn-teal" href="mailto:akinolami005@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="Olalekan-Akinyinka-Data-Analyst-Portfolio.pdf" download>Download PDF portfolio</a>
+        </div>
+      </div>
+      <div class="contact-rows">
+        <div class="crow">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <div><div class="k">Email</div><a class="v" href="mailto:akinolami005@gmail.com">akinolami005@gmail.com</a></div>
+          <button class="copy-btn" type="button" id="copy-email">Copy</button>
+        </div>
+        <div class="crow">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+          <div><div class="k">Phone / WhatsApp</div><a class="v" href="tel:+2348131623712">+234 813 162 3712</a></div>
+        </div>
+        <div class="crow">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div><div class="k">Location</div><div class="v">Abeokuta, Nigeria · Remote</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Olalekan Akinyinka — Data Analyst · Reporting Analyst · Operations Analyst</span>
+    <span>Excel · SQL · Power BI</span>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="hr-lightbox" aria-label="HR Analytics Dashboard, enlarged">
+  <div class="lb-wrap">
+    <img src="hr-dashboard.png" alt="HR Analytics Dashboard built in Power BI, enlarged: 1,470 employees, 237 attrition, 16.1% attrition rate, breakdowns by age, years at company, salary slab, education and job role">
+    <button class="lb-close" type="button" id="hr-close" aria-label="Close enlarged image">&times;</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  // HR dashboard lightbox
+  var dlg = document.getElementById('hr-lightbox');
+  var openBtn = document.getElementById('hr-open');
+  var closeBtn = document.getElementById('hr-close');
+  if (dlg && openBtn && typeof dlg.showModal === 'function') {
+    openBtn.addEventListener('click', function(){ dlg.showModal(); });
+    closeBtn.addEventListener('click', function(){ dlg.close(); });
+    dlg.addEventListener('click', function(ev){ if (ev.target === dlg) dlg.close(); });
+  }
+
+  // Copy email
+  var copyBtn = document.getElementById('copy-email');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      var email = 'akinolami005@gmail.com';
+      function done(){ copyBtn.textContent = 'Copied'; setTimeout(function(){ copyBtn.textContent = 'Copy'; }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e) { copyBtn.textContent = email; }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
